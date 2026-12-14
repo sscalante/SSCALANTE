@@ -21,7 +21,7 @@ I bridge experimental life sciences and rigorous historical methodology to evalu
 ---
 
 #### 📌 Featured Repositories
-1. **[`molecular-docking-workflow`](https://github.com/TU-USUARIO/molecular-docking-workflow):** Reproducible protocol and affinity energy analysis for standard protein-ligand docking simulations.
+1. **[`molecular-docking-workflow`](https://github.com/sscalante/molecular-docking-workflow):** Reproducible protocol and affinity energy analysis for standard protein-ligand docking simulations.
 2. **[`stem-humanities-ai-evaluation`](https://github.com/TU-USUARIO/stem-humanities-ai-evaluation):** Portfolio of complex prompts, hallucination detection, and step-by-step rubric critiques in Biology and History.
 
 ---

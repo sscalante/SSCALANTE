@@ -1,0 +1,27 @@
+---
+
+### Archivo 2: `scripts/affinity_summary_analysis.R`
+*(Como usaste **RStudio** para generar tus gráficas de distribución y mapas de calor, incluir un script limpio en R en la carpeta `scripts/` refuerza tu perfil de análisis de datos en Biología. Haz clic en **Add file > Create new file**, escribe `scripts/affinity_summary_analysis.R` y pega esto)*
+
+```r
+# Prostanoid Pathway Docking Summary & Selectivity Index Script
+# Context: In silico screening of Piper auritum essential oil constituents (C2B2 2025)
+
+# Load benchmark top affinity scores (kcal/mol)
+docking_results <- data.frame(
+  Target = c("15-PGDH", "COX-2", "PTGR-2", "COX-1", "mPGES-1"),
+  Top_Ligand = c("delta-Cadinene", "delta-Cadinene", "alpha-Copaene", "Aspirin (Control)", "trans-Caryophyllene"),
+  Affinity_kcal_mol = c(-8.65, -8.13, -7.87, -6.84, -5.19),
+  Category = c("Phytochemical", "Phytochemical", "Phytochemical", "NSAID Control", "Phytochemical")
+)
+
+# Filter high-affinity candidates (threshold <= -7.5 kcal/mol)
+high_affinity <- subset(docking_results, Affinity_kcal_mol <= -7.5)
+
+print("=== Top High-Affinity Candidates (<= -7.5 kcal/mol) ===")
+print(high_affinity)
+
+# Calculate relative affinity difference between COX-2 lead and COX-1 control
+cox2_lead <- docking_results$Affinity_kcal_mol[docking_results$Target == "COX-2"]
+cox1_ctrl <- docking_results$Affinity_kcal_mol[docking_results$Target == "COX-1"]
+delta_selectivity <- cox2_lead - cox1_ctrl
